@@ -1,20 +1,64 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>📋 Mis Tareas</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  
+  <ion-button expand="block" *ngIf="showCategories" color="secondary" routerLink="/categories">
+    ⚙️ Gestionar Categorías
+  </ion-button>
+
+ 
+  <ion-item lines="none">
+    <ion-input [(ngModel)]="newTask" placeholder="Escribe una tarea..."></ion-input>
+  </ion-item>
+
+ 
+ <ion-item *ngIf="showCategories">
+    <ion-select placeholder="📂 Categoría" [(ngModel)]="selectedCategory">
+      <ion-select-option *ngFor="let cat of categories" [value]="cat.id">
+        {{ cat.name }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+
+  <ion-button expand="block" shape="round" (click)="addTask()">
+    ➕ Agregar tarea
+  </ion-button>
+
+
+  <ion-item *ngIf="showCategories">
+    <ion-select placeholder="Filtrar por categoría" (ionChange)="filterTasks($event.detail.value)">
+      <ion-select-option value="">Todas</ion-select-option>
+      <ion-select-option *ngFor="let cat of categories" [value]="cat.id">
+        {{ cat.name }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+ 
+  <ion-card *ngFor="let task of tasks; trackBy: trackById">
+    <ion-item lines="none">
+      <ion-checkbox slot="start"
+        [checked]="task.completed"
+        (ionChange)="toggleTask(task.id)">
+      </ion-checkbox>
+
+      <ion-label [class.completed]="task.completed">
+        {{ task.title }}
+      </ion-label>
+
+      <ion-button fill="clear" color="danger" (click)="deleteTask(task.id)">
+        🗑️
+      </ion-button>
+    </ion-item>
+  </ion-card>
+
 </ion-content>

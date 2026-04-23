@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>📂 Categorías</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item lines="none">
+    <ion-input [(ngModel)]="newCategory" placeholder="Nueva categoría"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" (click)="addCategory()">
+    {{ editingCategoryId ? 'Actualizar' : 'Agregar' }}
+  </ion-button>
+
+  <ion-text *ngIf="editingCategoryId" color="primary">
+    Editando categoría...
+  </ion-text>
+
+  <ion-list>
+    <ion-item *ngFor="let cat of categories">
+
+      <ion-label>
+        {{ cat.name }}
+      </ion-label>
+
+      <ion-buttons slot="end">
+
+        <ion-button fill="clear" color="primary" (click)="editCategory(cat)">
+          ✏️
+        </ion-button>
+
+        <ion-button fill="clear" color="danger" (click)="deleteCategory(cat.id)">
+          🗑️
+        </ion-button>
+
+      </ion-buttons>
+
+    </ion-item>
+  </ion-list>
+
+</ion-content>
