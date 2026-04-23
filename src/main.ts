@@ -14,16 +14,7 @@ bootstrapApplication(AppComponent, {
     provideIonicAngular(),
     provideRouter(routes, withPreloading(PreloadAllModules)),
     provideFirebaseApp(() =>
-  initializeApp({
-    apiKey: "AIzaSyBn3D8K3pYqb2LRrItFodlhYyI9tfWu9mw",
-    authDomain: "todo-app-2345e.firebaseapp.com",
-    projectId: "todo-app-2345e",
-    storageBucket: "todo-app-2345e.firebasestorage.app",
-    messagingSenderId: "822449396796",
-    appId: "1:822449396796:web:751cab03413c3e2614b739",
-    measurementId: "G-YGV87EKCJJ"
-  })
-),
+    initializeApp(environment.firebase)),
     provideRemoteConfig(() => getRemoteConfig())
   ],
 });
